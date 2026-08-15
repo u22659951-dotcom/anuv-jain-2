@@ -1,0 +1,309 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-hand: "Caveat", cursive;
+
+  --color-attic-red: #8b0000;
+  --color-attic-rose: #c70039;
+  --color-attic-ember: #e8a87c;
+  --color-attic-cream: #f5efe6;
+  --color-attic-charcoal: #161010;
+  --color-attic-wine: #3d0a0a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0d0707;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(199, 0, 57, 0.35);
+  color: #f5efe6;
+}
+
+/* ---------- Background loop animation (slow breathing zoom + sway) ---------- */
+@keyframes attic-breathe {
+  0% {
+    transform: scale(1.02) translate(0, 0);
+  }
+  50% {
+    transform: scale(1.09) translate(-1.2%, -0.8%);
+  }
+  100% {
+    transform: scale(1.02) translate(0, 0);
+  }
+}
+.animate-attic-breathe {
+  animation: attic-breathe 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Candle glow pulse over the scene */
+@keyframes candle-glow {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+.animate-candle-glow {
+  animation: candle-glow 6s ease-in-out infinite;
+}
+
+/* ---------- Floating dust motes ---------- */
+@keyframes dust-float {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--mote-opacity, 0.5);
+  }
+  90% {
+    opacity: var(--mote-opacity, 0.5);
+  }
+  100% {
+    transform: translate3d(var(--mote-x, 30px), -110vh, 0);
+    opacity: 0;
+  }
+}
+.dust-mote {
+  position: absolute;
+  bottom: -5vh;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(232, 168, 124, 0.9), rgba(232, 168, 124, 0));
+  animation: dust-float linear infinite;
+  pointer-events: none;
+}
+
+/* ---------- Guitar string shimmer ---------- */
+@keyframes string-shimmer {
+  0%,
+  100% {
+    opacity: 0.12;
+    transform: scaleY(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scaleY(1.6);
+  }
+}
+.guitar-string {
+  animation: string-shimmer ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* ---------- Sound wave bars ---------- */
+@keyframes sound-bar {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.sound-bar {
+  animation: sound-bar ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+/* ---------- Wet glass (iOS liquid glass) ---------- */
+.glass {
+  background: linear-gradient(
+    135deg,
+    rgba(139, 0, 0, 0.16),
+    rgba(139, 0, 0, 0.06) 45%,
+    rgba(255, 255, 255, 0.04)
+  );
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(232, 168, 124, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+    0 8px 32px rgba(0, 0, 0, 0.35);
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.glass:hover {
+  border-color: rgba(232, 168, 124, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+    0 0 24px rgba(199, 0, 57, 0.28),
+    0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.glass-icon {
+  background: linear-gradient(
+    135deg,
+    rgba(199, 0, 57, 0.22),
+    rgba(139, 0, 0, 0.1) 50%,
+    rgba(255, 255, 255, 0.05)
+  );
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border: 1px solid rgba(232, 168, 124, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 4px 18px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.glass-icon:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 0 18px rgba(199, 0, 57, 0.45),
+    0 8px 24px rgba(0, 0, 0, 0.35);
+  border-color: rgba(232, 168, 124, 0.45);
+}
+
+/* glass specular highlight sweep */
+.glass-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.glass-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.08) 45%,
+    rgba(255, 255, 255, 0.16) 50%,
+    rgba(255, 255, 255, 0.08) 55%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.9s ease;
+  pointer-events: none;
+}
+.glass-sheen:hover::after {
+  transform: translateX(120%);
+}
+
+/* ---------- Fade / reveal ---------- */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rise-in {
+  animation: rise-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes soft-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.soft-fade {
+  animation: soft-fade 2s ease both;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Slow heartbeat for the ❤ ---------- */
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  12% {
+    transform: scale(1.25);
+  }
+  24% {
+    transform: scale(1);
+  }
+  36% {
+    transform: scale(1.18);
+  }
+  48% {
+    transform: scale(1);
+  }
+}
+.animate-heartbeat {
+  display: inline-block;
+  animation: heartbeat 2.4s ease-in-out infinite;
+}
+
+/* ---------- RIHA easter egg lyric ---------- */
+.riha-egg {
+  position: relative;
+  cursor: pointer;
+}
+.riha-lyric {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  opacity: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.riha-egg:hover .riha-lyric {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ---------- vinyl spin ---------- */
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-slow {
+  animation: spin-slow 9s linear infinite;
+}
+
+/* thin scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0707;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 0, 0, 0.6);
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-attic-breathe,
+  .dust-mote,
+  .guitar-string,
+  .sound-bar,
+  .animate-heartbeat,
+  .animate-spin-slow {
+    animation: none !important;
+  }
+}
